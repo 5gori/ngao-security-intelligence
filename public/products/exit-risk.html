@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exit Risk Protocol · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --success:#10b981; --danger:#ef4444; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width:800px; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .back { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; display:inline-block; }
+    h1 { font-size:1.75rem; font-weight:800; margin-bottom:0.4rem; }
+    .sub { color:var(--muted); margin-bottom:2rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.35rem; margin-bottom:1.25rem; }
+    .check { display:flex; align-items:flex-start; gap:0.75rem; padding:0.7rem 0; border-bottom:1px solid var(--border); }
+    .check:last-child { border-bottom:none; }
+    .box { width:20px; height:20px; border:2px solid var(--border); border-radius:5px; flex-shrink:0; margin-top:2px; }
+    .box.done { background:var(--success); border-color:var(--success); }
+    .risk { background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); border-radius:12px; padding:1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to NGAO</a>
+    <h1>Exit Risk Protocol</h1>
+    <p class="sub">Structured offboarding · Last-30-days behavioral analysis · Silent Sabotage Score</p>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <div>
+          <strong style="font-size:1.15rem">Samuel K. Wanyama</strong><br>
+          <span style="color:var(--muted)">GFN-KE-319204 · Resignation effective 2026-12-15</span>
+        </div>
+        <span style="background:rgba(239,68,68,0.15);color:#f87171;font-size:0.75rem;font-weight:700;padding:0.3rem 0.7rem;border-radius:999px">HIGH RISK</span>
+      </div>
+
+      <div class="risk">
+        <strong style="color:#fca5a5">Silent Sabotage Score: 78 / 100</strong>
+        <ul style="margin:0.75rem 0 0 1.1rem;font-size:0.9rem;color:var(--muted)">
+          <li>Patrol compliance dropped 34% in final 12 days</li>
+          <li>Unusual interest in key register (3 accesses in final week)</li>
+          <li>Spike in “equipment fault” reports for assigned gate</li>
+          <li>Missed two consecutive debrief windows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:1rem">Mandatory Handover Checklist</h3>
+      <div class="check"><div class="box done"></div><div>Keys returned and logged</div></div>
+      <div class="check"><div class="box done"></div><div>Uniform & equipment returned</div></div>
+      <div class="check"><div class="box"></div><div>Access cards / codes deactivated</div></div>
+      <div class="check"><div class="box"></div><div>Final patrol log reviewed by supervisor</div></div>
+      <div class="check"><div class="box"></div><div>Structured exit interview completed</div></div>
+      <div class="check"><div class="box"></div><div>Client sites notified of personnel change</div></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPO Credential Verifier · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --success:#10b981; --danger:#ef4444; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width:720px; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .back { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; display:inline-block; }
+    h1 { font-size:1.75rem; font-weight:800; margin-bottom:0.4rem; }
+    .sub { color:var(--muted); margin-bottom:2rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; margin-bottom:1.25rem; }
+    input { width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); padding:0.8rem 1rem; border-radius:10px; font-size:1rem; margin-bottom:0.75rem; }
+    button { width:100%; background:var(--accent); color:white; border:none; padding:0.85rem; border-radius:10px; font-weight:600; cursor:pointer; font-size:1rem; }
+    .result { display:none; }
+    .status { display:inline-block; font-size:0.72rem; font-weight:700; padding:0.3rem 0.65rem; border-radius:999px; text-transform:uppercase; }
+    .green { background:rgba(16,185,129,0.15); color:#34d399; }
+    .yellow { background:rgba(245,158,11,0.15); color:#fbbf24; }
+    .meta { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:1.25rem; }
+    .meta div { background:var(--surface-2); padding:0.8rem; border-radius:10px; }
+    .meta label { display:block; font-size:0.7rem; color:var(--muted); text-transform:uppercase; margin-bottom:0.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to NGAO</a>
+    <h1>CPO Credential Verifier</h1>
+    <p class="sub">Client-facing trust-as-a-service · Credential Cliff alerts</p>
+
+    <div class="card">
+      <label style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:0.5rem">Enter CPO name or GFN</label>
+      <input id="search" placeholder="e.g. GFN-KE-774512 or full name" value="GFN-KE-774512" />
+      <button onclick="document.getElementById('result').style.display='block'">Verify Credential</button>
+    </div>
+
+    <div class="card result" id="result">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+        <div>
+          <strong style="font-size:1.2rem">David K. Mwangi</strong><br>
+          <span style="color:var(--muted)">GFN-KE-774512 · Close Protection Officer</span>
+        </div>
+        <span class="status green">Verified</span>
+      </div>
+      <div class="meta">
+        <div><label>Firearms Permit</label><strong>Valid · Aug 2027</strong></div>
+        <div><label>Medical Clearance</label><strong>Valid · Feb 2027</strong></div>
+        <div><label>Advanced CPO Training</label><strong>Completed 2025</strong></div>
+        <div><label>Deployment History Score</label><strong>92 / 100</strong></div>
+      </div>
+      <div style="margin-top:1.25rem;padding:0.9rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;font-size:0.9rem">
+        <strong style="color:#fbbf24">Credential Cliff Notice</strong><br>
+        Medical clearance expires in 78 days. Client portal will show yellow warning at 30 days remaining.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

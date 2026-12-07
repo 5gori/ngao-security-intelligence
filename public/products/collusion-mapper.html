@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collusion Network Mapper · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --success:#10b981; --danger:#ef4444; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width:900px; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .back { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; display:inline-block; }
+    h1 { font-size:1.75rem; font-weight:800; margin-bottom:0.4rem; }
+    .sub { color:var(--muted); margin-bottom:2rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; margin-bottom:1.25rem; }
+    .graph { height:280px; background:var(--surface-2); border-radius:12px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .node { position:absolute; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.75rem; border:2px solid; }
+    .node.risk { background:rgba(239,68,68,0.2); border-color:#ef4444; color:#fca5a5; }
+    .node.normal { background:rgba(59,130,246,0.15); border-color:#3b82f6; color:#93c5fd; }
+    .node.lone { background:rgba(245,158,11,0.15); border-color:#f59e0b; color:#fbbf24; }
+    .legend { display:flex; gap:1.5rem; margin-top:1rem; font-size:0.85rem; color:var(--muted); flex-wrap:wrap; }
+    .legend span { display:flex; align-items:center; gap:0.4rem; }
+    .dot { width:10px; height:10px; border-radius:50%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to NGAO</a>
+    <h1>Collusion Network Mapper</h1>
+    <p class="sub">Graph view of shift overlaps · Correlated risk signals · Lone Wolf vs Cluster classification</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:1rem">Risk Network · Night Shift Cluster (Demo)</h3>
+      <div class="graph">
+        <div class="node risk" style="left:30%;top:35%">PN</div>
+        <div class="node risk" style="left:55%;top:25%">DK</div>
+        <div class="node normal" style="left:70%;top:55%">JO</div>
+        <div class="node lone" style="left:20%;top:65%">GW</div>
+        <div class="node normal" style="left:45%;top:70%">MA</div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+          <line x1="35%" y1="42%" x2="55%" y2="35%" stroke="#ef4444" stroke-width="2" stroke-dasharray="4" />
+          <line x1="55%" y1="40%" x2="70%" y2="55%" stroke="#1e2a3a" stroke-width="1" />
+          <line x1="35%" y1="50%" x2="45%" y2="70%" stroke="#1e2a3a" stroke-width="1" />
+        </svg>
+      </div>
+      <div class="legend">
+        <span><div class="dot" style="background:#ef4444"></div> Cluster / High correlation</span>
+        <span><div class="dot" style="background:#f59e0b"></div> Lone wolf signal</span>
+        <span><div class="dot" style="background:#3b82f6"></div> Within baseline</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.75rem">Classification Logic</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.75rem"><strong style="color:#fca5a5">Cluster</strong> — Multiple guards with correlated anomalies on overlapping shifts. Higher investigative priority.</p>
+      <p style="color:var(--muted);font-size:0.9rem"><strong style="color:#fbbf24">Lone Wolf</strong> — High individual anomaly score with low network correlation. Different response protocol.</p>
+    </div>
+  </div>
+</body>
+</html>

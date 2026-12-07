@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behavioral Anomaly Engine · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --success:#10b981; --danger:#ef4444; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width:1000px; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .back { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; display:inline-block; }
+    h1 { font-size:1.75rem; font-weight:800; margin-bottom:0.4rem; }
+    .sub { color:var(--muted); margin-bottom:2rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.35rem; margin-bottom:1.25rem; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+    @media(max-width:700px){ .grid{ grid-template-columns:1fr; } }
+    .stat { background:var(--surface-2); border-radius:12px; padding:1.1rem; text-align:center; }
+    .stat strong { display:block; font-size:1.6rem; font-weight:800; }
+    .stat span { font-size:0.8rem; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; padding:0.7rem 0.4rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.72rem; text-transform:uppercase; }
+    .score { font-weight:700; }
+    .high { color:#f87171; }
+    .med { color:#fbbf24; }
+    .low { color:#34d399; }
+    .bar { height:6px; background:var(--surface-2); border-radius:99px; width:80px; display:inline-block; vertical-align:middle; margin-left:0.4rem; }
+    .fill { height:100%; border-radius:99px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to NGAO</a>
+    <h1>Behavioral Anomaly Engine</h1>
+    <p class="sub">Baseline per guard · Deviation scoring · Pattern-of-complicity detection</p>
+
+    <div class="grid">
+      <div class="stat"><strong style="color:#f87171">3</strong><span>High-risk flags today</span></div>
+      <div class="stat"><strong style="color:#fbbf24">7</strong><span>Medium deviations</span></div>
+      <div class="stat"><strong style="color:#34d399">42</strong><span>Guards within baseline</span></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:1rem">Top Deviation Scores (Last 7 Days)</h3>
+      <table>
+        <thead><tr><th>Guard</th><th>GFN</th><th>Primary Signal</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Peter Njoroge</td><td>KE-881204</td>
+            <td>Missed Checkpoint 7 · 3 consecutive nights</td>
+            <td><span class="score high">91</span><span class="bar"><span class="fill" style="width:91%;background:#ef4444"></span></span></td>
+          </tr>
+          <tr>
+            <td>Grace Wanjiku</td><td>KE-552178</td>
+            <td>Arrival variance +28 min average</td>
+            <td><span class="score high">84</span><span class="bar"><span class="fill" style="width:84%;background:#ef4444"></span></span></td>
+          </tr>
+          <tr>
+            <td>Daniel Kipchoge</td><td>KE-339001</td>
+            <td>Synchronized gap with Guard KE-881204</td>
+            <td><span class="score med">76</span><span class="bar"><span class="fill" style="width:76%;background:#f59e0b"></span></span></td>
+          </tr>
+          <tr>
+            <td>James Otieno</td><td>KE-482917</td>
+            <td>Slightly faster patrols (positive)</td>
+            <td><span class="score low">18</span><span class="bar"><span class="fill" style="width:18%;background:#10b981"></span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.75rem">Pattern of Complicity Flag</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem">When two or more guards on the same shift show correlated deviations, the system raises a cluster signal instead of treating them as isolated issues.</p>
+      <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:12px;padding:1rem">
+        <strong style="color:#fca5a5">Cluster Detected</strong><br>
+        <span style="font-size:0.9rem">Peter Njoroge + Daniel Kipchoge · Overlapping night shifts · Both missed Checkpoint 7 within 12-minute windows on 3 of last 5 nights.</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Transparency Dashboard · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --success:#10b981; --danger:#ef4444; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width:1000px; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .back { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; display:inline-block; }
+    h1 { font-size:1.75rem; font-weight:800; margin-bottom:0.4rem; }
+    .sub { color:var(--muted); margin-bottom:2rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.35rem; margin-bottom:1.25rem; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+    @media(max-width:700px){ .grid{ grid-template-columns:1fr 1fr; } }
+    .stat { background:var(--surface-2); border-radius:12px; padding:1rem; text-align:center; }
+    .stat strong { display:block; font-size:1.5rem; font-weight:800; }
+    .stat span { font-size:0.78rem; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; padding:0.65rem 0.4rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.72rem; text-transform:uppercase; }
+    .dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:0.4rem; }
+    .green { background:#10b981; }
+    .btn { background:var(--accent); color:white; border:none; padding:0.6rem 1rem; border-radius:8px; font-weight:600; font-size:0.85rem; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to NGAO</a>
+    <h1>Client Transparency Dashboard</h1>
+    <p class="sub">White-label portal · Live on-duty proof · Client-initiated audit</p>
+
+    <div class="grid">
+      <div class="stat"><strong>6</strong><span>Guards on duty now</span></div>
+      <div class="stat"><strong>98%</strong><span>Patrol compliance (24h)</span></div>
+      <div class="stat"><strong>2</strong><span>Incidents logged</span></div>
+      <div class="stat"><strong>0</strong><span>Open coverage gaps</span></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <h3>Currently On Duty · Westlands Tower</h3>
+        <button class="btn" onclick="alert('In production this generates a 24-hour snapshot PDF from the Digital OB and behavioral logs.')">Request Audit Snapshot</button>
+      </div>
+      <table>
+        <thead><tr><th>Guard</th><th>GFN</th><th>Status</th><th>Last Checkpoint</th></tr></thead>
+        <tbody>
+          <tr><td>James Otieno</td><td>KE-482917</td><td><span class="dot green"></span>On post</td><td>05:58 · Gate A</td></tr>
+          <tr><td>Mary Akinyi</td><td>KE-661203</td><td><span class="dot green"></span>On post</td><td>05:41 · Level 3</td></tr>
+          <tr><td>John Kamau</td><td>KE-229874</td><td><span class="dot green"></span>Patrol</td><td>05:22 · Perimeter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.75rem">Client-Initiated Audit</h3>
+      <p style="color:var(--muted);font-size:0.9rem">Any client can request a 24-hour compliance snapshot of a specific guard or site at any time. The system auto-generates the report from the Digital OB and behavioral logs. Knowing the client can check is itself a deterrent.</p>
+    </div>
+  </div>
+</body>
+</html>
