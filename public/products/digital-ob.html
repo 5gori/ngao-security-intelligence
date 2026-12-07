@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Occurrence Book · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --success:#10b981; --danger:#ef4444; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); text-decoration:none; }
+    .back { font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; display:inline-block; }
+    h1 { font-size:1.75rem; font-weight:800; margin-bottom:0.4rem; }
+    .sub { color:var(--muted); margin-bottom:2rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.35rem; margin-bottom:1.25rem; }
+    .entry { border-left:3px solid var(--accent); padding:0.9rem 1rem; background:var(--surface-2); border-radius:0 10px 10px 0; margin-bottom:0.75rem; }
+    .entry.gap { border-left-color: var(--warning); }
+    .entry.critical { border-left-color: var(--danger); }
+    .meta { font-size:0.78rem; color:var(--muted); margin-bottom:0.35rem; }
+    .badge { font-size:0.68rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:6px; text-transform:uppercase; }
+    .badge-gap { background:rgba(245,158,11,0.15); color:#fbbf24; }
+    .badge-crit { background:rgba(239,68,68,0.15); color:#f87171; }
+    form { display:grid; gap:0.75rem; }
+    input, textarea, select { width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); padding:0.7rem 0.85rem; border-radius:10px; font-family:inherit; }
+    button { background:var(--accent); color:white; border:none; padding:0.75rem; border-radius:10px; font-weight:600; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">← Back to NGAO</a>
+    <h1>Digital Occurrence Book</h1>
+    <p class="sub">Tamper-evident · GPS-tagged · Silent Gap Detector</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:1rem">Live Feed (Demo)</h3>
+      <div class="entry critical">
+        <div class="meta">02:17 · James Otieno · Westlands Tower · <span class="badge badge-crit">Alarm</span></div>
+        <div>Perimeter motion sensor triggered at Gate B. Visual check completed. No intrusion confirmed. Client informed via radio.</div>
+      </div>
+      <div class="entry gap">
+        <div class="meta">00:00 – 01:00 · <span class="badge badge-gap">Coverage Gap</span></div>
+        <div>No hourly log entry recorded for the 00:00–01:00 window. Supervisor notified automatically.</div>
+      </div>
+      <div class="entry">
+        <div class="meta">23:41 · James Otieno · Checkpoint 3</div>
+        <div>Visitor: Courier (Quickmart). ID verified. Escorted to Level 4. Departed 23:58.</div>
+      </div>
+      <div class="entry">
+        <div class="meta">21:03 · James Otieno · Full Patrol</div>
+        <div>Route completed in 18 minutes (baseline 20). All checkpoints scanned.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:1rem">Add Entry (Demo Form)</h3>
+      <form onsubmit="event.preventDefault(); alert('In production this would append a cryptographically linked entry with timestamp + GPS.');">
+        <select required>
+          <option value="">Entry type…</option>
+          <option>Routine Patrol</option>
+          <option>Visitor</option>
+          <option>Alarm / Incident</option>
+          <option>Key / Equipment Issue</option>
+          <option>Other</option>
+        </select>
+        <textarea rows="3" placeholder="Describe what happened…" required></textarea>
+        <button type="submit">Log Entry</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
