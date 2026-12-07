@@ -8,196 +8,95 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f1623;
-      --surface-2: #162032;
-      --border: #1e2a3a;
-      --text: #e8eef7;
-      --muted: #8b9cb3;
-      --accent: #3b82f6;
-      --accent-2: #06b6d4;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --radius: 14px;
+      --bg: #070b14; --surface: #0f1623; --surface-2: #162032; --border: #1e2a3a;
+      --text: #e8eef7; --muted: #8b9cb3; --accent: #3b82f6; --accent-2: #06b6d4; --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(7,11,20,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px;
-    }
-    .logo {
-      font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(7,11,20,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.03em; display: flex; align-items: center; gap: 0.55rem; }
+    .logo img { width: 32px; height: 32px; }
     .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.5rem; font-size: 0.9rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 1.1rem; font-size: 0.88rem; color: var(--muted); align-items: center; flex-wrap: wrap; }
     .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.65rem 1.15rem; border-radius: 10px;
-      font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer;
-      transition: all 0.15s ease;
-    }
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.05rem; border-radius: 10px; font-weight: 600; font-size: 0.88rem; border: none; cursor: pointer; }
     .btn-primary { background: var(--accent); color: white; }
-    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
     .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--muted); }
-    .hero {
-      padding: 5rem 0 4rem;
-      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.18), transparent);
-    }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
-    }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(59,130,246,0.12); color: #93c5fd;
-      font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.75rem;
-      border-radius: 999px; margin-bottom: 1.25rem;
-    }
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 800; letter-spacing: -0.04em; line-height: 1.1;
-      margin-bottom: 1.25rem;
-    }
-    .hero p.lead {
-      font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-bottom: 2rem;
-    }
+    .hero { padding: 4.5rem 0 3.5rem; background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.18), transparent); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    .badge { display: inline-flex; background: rgba(59,130,246,0.12); color: #93c5fd; font-size: 0.76rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 999px; margin-bottom: 1.15rem; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.15rem; }
+    .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 1.75rem; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .preview-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-    }
+    .preview-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.5rem; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
     .preview-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
-    .avatar {
-      width: 56px; height: 56px; border-radius: 14px;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.2rem;
-    }
-    .status-pill {
-      font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.6rem;
-      border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
-    }
+    .avatar { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #3b82f6, #06b6d4); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; }
+    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 999px; text-transform: uppercase; }
     .status-green { background: rgba(16,185,129,0.15); color: #34d399; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
     .meta-item { background: var(--surface-2); padding: 0.75rem; border-radius: 10px; }
-    .meta-item label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .meta-item strong { font-size: 0.95rem; }
+    .meta-item label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.2rem; text-transform: uppercase; }
     .trust-bar { margin-top: 1.25rem; }
     .trust-bar label { font-size: 0.75rem; color: var(--muted); }
     .bar-track { height: 8px; background: var(--surface-2); border-radius: 999px; margin-top: 0.4rem; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 87%; }
-    .section { padding: 4.5rem 0; }
-    .section-header { text-align: center; max-width: 640px; margin: 0 auto 3rem; }
-    .section-header h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+    .section { padding: 4rem 0; }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+    .section-header h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.7rem; }
     .section-header p { color: var(--muted); }
-    .products-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
-    }
-    .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color 0.15s, transform 0.15s;
-      display: flex; flex-direction: column;
-    }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+    .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; transition: border-color 0.15s, transform 0.15s; }
     .product-card:hover { border-color: #2a3a52; transform: translateY(-3px); }
-    .product-icon {
-      width: 42px; height: 42px; border-radius: 11px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.25rem; margin-bottom: 1rem;
-      background: rgba(59,130,246,0.12);
-    }
+    .product-icon { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1rem; background: rgba(59,130,246,0.12); }
     .product-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
     .product-card p { color: var(--muted); font-size: 0.9rem; flex-grow: 1; }
-    .product-card .tag {
-      margin-top: 1.1rem; font-size: 0.72rem; font-weight: 600;
-      color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .features {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 3rem 0;
-    }
-    .features-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
-    }
+    .product-card .tag { margin-top: 1.1rem; font-size: 0.72rem; font-weight: 600; color: var(--accent-2); text-transform: uppercase; }
+    .features { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2.75rem 0; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
     @media (max-width: 800px) { .features-grid { grid-template-columns: 1fr 1fr; } }
     .feature { text-align: center; }
-    .feature strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.25rem; }
+    .feature strong { display: block; font-size: 1.45rem; font-weight: 800; color: var(--accent); margin-bottom: 0.25rem; }
     .feature span { font-size: 0.85rem; color: var(--muted); }
-    .founder {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      margin: 0 auto 3rem;
-      max-width: 720px;
-    }
-    .founder h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-    .founder p { color: var(--muted); font-size: 0.95rem; }
-    .cta-band {
-      text-align: center; padding: 4rem 0;
-      background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(6,182,212,0.12), transparent);
-    }
-    .cta-band h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.75rem; }
-    .cta-band p { color: var(--muted); margin-bottom: 1.5rem; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      font-size: 0.85rem; color: var(--muted);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    }
+    .founder { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin: 0 auto 2.5rem; max-width: 720px; }
+    .founder h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
+    .founder p { color: var(--muted); font-size: 0.92rem; }
+    .legal { max-width: 720px; margin: 0 auto 2rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .cta-band { text-align: center; padding: 3.5rem 0; background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(6,182,212,0.12), transparent); }
+    .cta-band h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 0.7rem; }
+    .cta-band p { color: var(--muted); margin-bottom: 1.35rem; }
+    footer { border-top: 1px solid var(--border); padding: 1.75rem 0; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
   </style>
 </head>
 <body>
   <nav>
     <div class="container nav-inner">
-      <div class="logo">NGAO <span>Security</span></div>
+      <div class="logo"><img src="/logo.svg" alt="NGAO" /> NGAO <span>Security</span></div>
       <div class="nav-links">
         <a href="#products">Products</a>
-        <a href="#rogue">Rogue Features</a>
-        <a href="https://github.com/5gori/ngao-security-intelligence">GitHub</a>
+        <a href="#rogue">Integrity Layer</a>
+        <a href="/app.html">Workspace</a>
+        <a href="/login.html">Sign in</a>
+        <a class="btn btn-primary" href="/signup.html">Sign up</a>
       </div>
-      <a class="btn btn-primary" href="#products">Explore Platform</a>
     </div>
   </nav>
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="badge">PSRA GFN-Linked · Zero-Capital · Award-Ready</div>
+        <div class="badge">GFN-aware · Record-keeping · Analytics · Defensive by design</div>
         <h1>Turn every guard into a living trust profile</h1>
-        <p class="lead">NGAO sits on top of the Guard Force Number system. It gives private security firms the workforce intelligence tools the regulator’s database was never designed to provide.</p>
+        <p class="lead">NGAO gives private security firms practical tools for workforce records, digital occurrence logs, and internal risk signals — software that supports managers without replacing regulation or human judgement.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#products">See the 7 Products</a>
-          <a class="btn btn-ghost" href="https://github.com/5gori/ngao-security-intelligence">View Source</a>
+          <a class="btn btn-primary" href="/app.html">Open workspace</a>
+          <a class="btn btn-ghost" href="/login.html">Sign in</a>
+          <a class="btn btn-ghost" href="#products">View products</a>
         </div>
       </div>
-
       <div class="preview-card">
         <div class="preview-header">
           <div style="display:flex;gap:0.9rem;align-items:center">
@@ -219,8 +118,7 @@
           <label>Trust Score · Behavioral</label>
           <div class="bar-track"><div class="bar-fill"></div></div>
           <div style="display:flex;justify-content:space-between;margin-top:0.35rem;font-size:0.8rem">
-            <span style="color:var(--muted)">Baseline</span>
-            <strong>87 / 100</strong>
+            <span style="color:var(--muted)">Baseline</span><strong>87 / 100</strong>
           </div>
         </div>
       </div>
@@ -229,10 +127,10 @@
 
   <div class="features">
     <div class="container features-grid">
-      <div class="feature"><strong>7</strong><span>Integrated Products</span></div>
-      <div class="feature"><strong>GFN</strong><span>Linked Identity Layer</span></div>
-      <div class="feature"><strong>0</strong><span>Capital to Launch</span></div>
-      <div class="feature"><strong>4</strong><span>Rogue-Employee Kill Switches</span></div>
+      <div class="feature"><strong>7</strong><span>Integrated modules</span></div>
+      <div class="feature"><strong>GFN</strong><span>Aware identity layer</span></div>
+      <div class="feature"><strong>2</strong><span>Demo / Live modes</span></div>
+      <div class="feature"><strong>4</strong><span>Integrity safeguards</span></div>
     </div>
   </div>
 
@@ -240,52 +138,16 @@
     <div class="container">
       <div class="section-header">
         <h2>Seven products. One trust stack.</h2>
-        <p>Each module solves a documented pain point in Kenyan private security operations. All share the same rogue-employee intelligence layer.</p>
+        <p>Each module addresses a practical operational gap. All are decision-support tools for authorised managers.</p>
       </div>
-
       <div class="products-grid">
-        <a class="product-card" href="/products/living-profile.html">
-          <div class="product-icon">🪪</div>
-          <h3>Living Guard Profile</h3>
-          <p>Dynamic digital ID with live GFN status, vetting expiry, current site, and behavioral trust score. Clients and supervisors scan once.</p>
-          <div class="tag">Workforce Integrity</div>
-        </a>
-        <a class="product-card" href="/products/digital-ob.html">
-          <div class="product-icon">📓</div>
-          <h3>Digital Occurrence Book</h3>
-          <p>Tamper-evident, GPS-tagged logging. Silent gap detector flags missing hourly entries before the shift ends.</p>
-          <div class="tag">Operational Transparency</div>
-        </a>
-        <a class="product-card" href="/products/anomaly-engine.html">
-          <div class="product-icon">📡</div>
-          <h3>Behavioral Anomaly Engine</h3>
-          <p>Builds baselines from patrol data. Flags individual deviations and synchronized patterns that suggest collusion.</p>
-          <div class="tag">Predictive Analytics</div>
-        </a>
-        <a class="product-card" href="/products/cpo-verifier.html">
-          <div class="product-icon">🛡️</div>
-          <h3>CPO Credential Verifier</h3>
-          <p>Client-facing portal for close protection officers. Instant training, firearms, and medical status with credential cliff alerts.</p>
-          <div class="tag">Client Trust</div>
-        </a>
-        <a class="product-card" href="/products/exit-risk.html">
-          <div class="product-icon">🚪</div>
-          <h3>Exit Risk Protocol</h3>
-          <p>Mandatory digital offboarding + last-30-days behavioral analysis. Flags high-risk exits before knowledge walks out the door.</p>
-          <div class="tag">Insider Threat</div>
-        </a>
-        <a class="product-card" href="/products/client-dashboard.html">
-          <div class="product-icon">📊</div>
-          <h3>Client Transparency Dashboard</h3>
-          <p>White-label portal showing live on-duty guards, patrol compliance, and OB feed. Turns data into retention.</p>
-          <div class="tag">Client Experience</div>
-        </a>
-        <a class="product-card" href="/products/collusion-mapper.html">
-          <div class="product-icon">🕸️</div>
-          <h3>Collusion Network Mapper</h3>
-          <p>Graph view of shift overlaps and correlated risk signals. Distinguishes lone wolves from coordinated clusters.</p>
-          <div class="tag">Security Intelligence</div>
-        </a>
+        <a class="product-card" href="/products/living-profile.html"><div class="product-icon">🪪</div><h3>Living Guard Profile</h3><p>Dynamic digital ID with status, vetting windows, site, and trust score.</p><div class="tag">Workforce integrity</div></a>
+        <a class="product-card" href="/products/digital-ob.html"><div class="product-icon">📓</div><h3>Digital Occurrence Book</h3><p>Structured logging with coverage-gap prompts for supervisors.</p><div class="tag">Operational records</div></a>
+        <a class="product-card" href="/products/anomaly-engine.html"><div class="product-icon">📡</div><h3>Behavioral Anomaly Engine</h3><p>Baselines and deviation digests — flags for review, not accusations.</p><div class="tag">Decision support</div></a>
+        <a class="product-card" href="/products/cpo-verifier.html"><div class="product-icon">🛡️</div><h3>CPO Credential Verifier</h3><p>Client-facing credential summary with expiry warnings.</p><div class="tag">Client trust</div></a>
+        <a class="product-card" href="/products/exit-risk.html"><div class="product-icon">🚪</div><h3>Exit Risk Protocol</h3><p>Structured offboarding checklist and management risk prompts.</p><div class="tag">Handover discipline</div></a>
+        <a class="product-card" href="/products/client-dashboard.html"><div class="product-icon">📊</div><h3>Client Transparency Dashboard</h3><p>Controlled visibility into on-duty status and compliance summaries.</p><div class="tag">Client experience</div></a>
+        <a class="product-card" href="/products/collusion-mapper.html"><div class="product-icon">🕸️</div><h3>Collusion Network Mapper</h3><p>Visual overlap of risk signals for investigator prioritisation.</p><div class="tag">Intelligence view</div></a>
       </div>
     </div>
   </section>
@@ -293,30 +155,14 @@
   <section class="section" id="rogue" style="padding-top:0">
     <div class="container">
       <div class="section-header">
-        <h2>Rogue-Employee Kill Switches</h2>
-        <p>Embedded across every product. These features attack behavior, not just identity.</p>
+        <h2>Integrity safeguards</h2>
+        <p>Cross-cutting features that strengthen records and alert managers early — always with human review.</p>
       </div>
       <div class="products-grid">
-        <div class="product-card">
-          <div class="product-icon">📈</div>
-          <h3>Behavioral Baseline</h3>
-          <p>Builds a normal profile per guard. Sudden changes in arrival, pace, or checkpoint compliance raise a silent risk score.</p>
-        </div>
-        <div class="product-card">
-          <div class="product-icon">👻</div>
-          <h3>Ghost Guard Detector</h3>
-          <p>Cross-checks GFN status against deployment records. Revoked or flagged numbers are locked out of the roster automatically.</p>
-        </div>
-        <div class="product-card">
-          <div class="product-icon">⚡</div>
-          <h3>Panic-to-Pattern Loop</h3>
-          <p>When an incident is raised, the system generates a 72-hour Suspicion Timeline from patrol and anomaly data for investigators.</p>
-        </div>
-        <div class="product-card">
-          <div class="product-icon">🔍</div>
-          <h3>Exit Risk Predictor</h3>
-          <p>Analyzes the final 30 days of a departing guard. Flags potential silent sabotage patterns and forces structured handover.</p>
-        </div>
+        <div class="product-card"><div class="product-icon">📈</div><h3>Behavioral baseline</h3><p>Normal patterns per guard; unusual drift raises a review score.</p></div>
+        <div class="product-card"><div class="product-icon">👻</div><h3>Status lockout prompts</h3><p>Expired or invalid credentials can block new roster assignment in the system.</p></div>
+        <div class="product-card"><div class="product-icon">⚡</div><h3>Incident context timeline</h3><p>After an incident, managers can pull a structured recent-activity view.</p></div>
+        <div class="product-card"><div class="product-icon">🔍</div><h3>Exit handover discipline</h3><p>Checklist-driven offboarding with optional risk prompts for supervisors.</p></div>
       </div>
     </div>
   </section>
@@ -324,21 +170,23 @@
   <div class="container">
     <div class="founder">
       <h3>Founder</h3>
-      <p><strong>Rigoberto Tebakol</strong> — Paramilitary Police Officer with the National Police Service (General Service Unit), including service in the elite Recce Squad. Nominated Chief Coordinator Anti-Terrorism (VIP) at PIMAC International. Extensive operational experience in counter-terrorism, explosive threat response, security risk management, and rapid response. NGAO is built from the operational reality of Kenyan security work, not from theory.</p>
+      <p><strong>Rigoberto Tebakol</strong> — Security expert and professional with operational security experience and international peace operations training. NGAO is shaped by practical field realities in the security sector.</p>
     </div>
+    <p class="legal">NGAO is software for record-keeping and internal analytics. It is not a licensed private security service, does not replace statutory obligations, does not determine legal liability, and does not guarantee prevention of loss. No information system is immune to all attacks; production deployments should use strong authentication, access control, encryption in transit, least-privilege administration, and regular review. Clients remain responsible for employment decisions and regulatory compliance.</p>
   </div>
 
   <div class="cta-band">
     <div class="container">
-      <h2>Ready to replace paper with proof.</h2>
-      <p>Open-source foundation. Deployable today. Built for the firms that want to win on integrity.</p>
-      <a class="btn btn-primary" href="https://github.com/5gori/ngao-security-intelligence">Clone the Platform</a>
+      <h2>Start in demo. Move to live when ready.</h2>
+      <p>Switch modes inside the workspace. Sign up to create an organisation shell.</p>
+      <a class="btn btn-primary" href="/signup.html">Create account</a>
+      <a class="btn btn-ghost" style="margin-left:0.5rem" href="/app.html">Open demo workspace</a>
     </div>
   </div>
 
   <footer class="container">
     <div>NGAO Security Intelligence · Founded by Rigoberto Tebakol</div>
-    <div>Built on GFN, not against it · Independent tools</div>
+    <div>Independent record-keeping & analytics tools</div>
   </footer>
 </body>
 </html>
