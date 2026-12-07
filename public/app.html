@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --surface-2:#162032; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; --warning:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    header { border-bottom:1px solid var(--border); padding:0.9rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.6rem; font-weight:800; }
+    .brand img { width:28px; height:28px; }
+    .switch { display:flex; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    .switch button { border:none; background:transparent; color:var(--muted); padding:0.45rem 0.9rem; font-size:0.8rem; font-weight:600; cursor:pointer; }
+    .switch button.active { background:var(--accent); color:white; }
+    .banner { display:none; background:rgba(245,158,11,0.12); border-bottom:1px solid rgba(245,158,11,0.3); color:#fbbf24; padding:0.6rem 1.25rem; font-size:0.85rem; }
+    .banner.show { display:block; }
+    main { max-width:1100px; margin:0 auto; padding:1.5rem 1.25rem; }
+    h1 { font-size:1.4rem; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); margin-bottom:1.5rem; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.2rem; text-decoration:none; color:inherit; transition:border-color .15s; }
+    .card:hover { border-color:#2a3a52; }
+    .card h3 { font-size:1rem; margin-bottom:0.4rem; }
+    .card p { color:var(--muted); font-size:0.85rem; }
+    .actions { display:flex; gap:0.75rem; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:0.55rem 0.9rem; border-radius:8px; font-size:0.85rem; font-weight:600; text-decoration:none; }
+    .btn-primary { background:var(--accent); color:white; }
+    .btn-ghost { border:1px solid var(--border); color:var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/logo.svg" alt="" /> NGAO Workspace</div>
+    <div class="actions">
+      <div class="switch">
+        <button id="btn-demo" onclick="setMode('demo')">Demo</button>
+        <button id="btn-live" onclick="setMode('live')">Live</button>
+      </div>
+      <a class="btn btn-ghost" href="/">Marketing site</a>
+    </div>
+  </header>
+  <div class="banner" id="demoBanner">You are in <strong>Demo mode</strong> — sample data only. Switch to Live when your organisation data is connected.</div>
+  <main>
+    <h1>Command workspace</h1>
+    <p class="sub">Select a module. Demo mode uses safe sample data. Live mode is reserved for onboarded organisations.</p>
+    <div class="grid">
+      <a class="card" href="/products/living-profile.html"><h3>Living Guard Profile</h3><p>Dynamic GFN-linked identity and trust score</p></a>
+      <a class="card" href="/products/digital-ob.html"><h3>Digital Occurrence Book</h3><p>Tamper-evident logs and gap detection</p></a>
+      <a class="card" href="/products/anomaly-engine.html"><h3>Anomaly Engine</h3><p>Behavioral baselines and risk flags</p></a>
+      <a class="card" href="/products/cpo-verifier.html"><h3>CPO Verifier</h3><p>Client-facing credential checks</p></a>
+      <a class="card" href="/products/exit-risk.html"><h3>Exit Risk Protocol</h3><p>Structured offboarding intelligence</p></a>
+      <a class="card" href="/products/client-dashboard.html"><h3>Client Dashboard</h3><p>Transparency portal for clients</p></a>
+      <a class="card" href="/products/collusion-mapper.html"><h3>Collusion Mapper</h3><p>Network risk visualisation</p></a>
+    </div>
+  </main>
+  <script>
+    function setMode(mode) {
+      localStorage.setItem('ngao_mode', mode);
+      renderMode();
+    }
+    function renderMode() {
+      const mode = localStorage.getItem('ngao_mode') || 'demo';
+      document.getElementById('btn-demo').classList.toggle('active', mode === 'demo');
+      document.getElementById('btn-live').classList.toggle('active', mode === 'live');
+      document.getElementById('demoBanner').classList.toggle('show', mode === 'demo');
+    }
+    renderMode();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up · NGAO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --surface:#0f1623; --border:#1e2a3a; --text:#e8eef7; --muted:#8b9cb3; --accent:#3b82f6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.25rem; }
+    .card { width:100%; max-width:400px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+    .brand { display:flex; align-items:center; gap:0.75rem; margin-bottom:1.75rem; }
+    .brand img { width:40px; height:40px; }
+    .brand strong { font-size:1.15rem; font-weight:800; }
+    h1 { font-size:1.35rem; font-weight:700; margin-bottom:0.35rem; }
+    .sub { color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem; }
+    label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:0.35rem; }
+    input { width:100%; background:#162032; border:1px solid var(--border); color:var(--text); padding:0.75rem 0.9rem; border-radius:10px; margin-bottom:1rem; font-size:0.95rem; }
+    button { width:100%; background:var(--accent); color:white; border:none; padding:0.85rem; border-radius:10px; font-weight:600; cursor:pointer; }
+    .foot { text-align:center; margin-top:1.25rem; font-size:0.85rem; color:var(--muted); }
+    .foot a { color:var(--accent); text-decoration:none; }
+    .mode { display:flex; gap:0.5rem; margin-bottom:1.25rem; }
+    .mode a { flex:1; text-align:center; padding:0.5rem; border-radius:8px; border:1px solid var(--border); font-size:0.8rem; color:var(--muted); text-decoration:none; }
+    .mode a.active { border-color:var(--accent); color:var(--text); background:rgba(59,130,246,0.1); }
+    .note { font-size:0.75rem; color:var(--muted); margin-top:1rem; line-height:1.4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="/logo.svg" alt="NGAO" />
+      <strong>NGAO</strong>
+    </div>
+    <div class="mode">
+      <a href="/login.html">Sign in</a>
+      <a href="/signup.html" class="active">Sign up</a>
+    </div>
+    <h1>Create organisation</h1>
+    <p class="sub">Start with a secure workspace for your firm</p>
+    <form onsubmit="event.preventDefault(); localStorage.setItem('ngao_mode','live'); window.location.href='/app.html';">
+      <label>Organisation name</label>
+      <input required placeholder="Your security company" />
+      <label>Work email</label>
+      <input type="email" required placeholder="ops@company.co.ke" />
+      <label>Password</label>
+      <input type="password" required minlength="8" placeholder="Min 8 characters" />
+      <button type="submit">Create account</button>
+    </form>
+    <p class="foot">Already registered? <a href="/login.html">Sign in</a></p>
+    <p class="note">By continuing you agree this platform provides record-keeping and analytics tools only. It is not a regulated security service and does not replace statutory obligations.</p>
+  </div>
+</body>
+</html>

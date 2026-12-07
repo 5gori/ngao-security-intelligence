@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- NGAO emblem: shield + East African geometric weave -->
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="55%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#d4a017"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer shield -->
+  <path d="M100 12 L172 40 L172 105 C172 150 140 178 100 190 C60 178 28 150 28 105 L28 40 Z" stroke="url(#g)" stroke-width="6" fill="#0f1623"/>
+  <!-- Inner geometric weave inspired by interlocking East African patterns -->
+  <path d="M100 40 L140 58 L140 100 L100 118 L60 100 L60 58 Z" stroke="#3b82f6" stroke-width="3" fill="none"/>
+  <path d="M100 55 L128 68 L128 95 L100 108 L72 95 L72 68 Z" stroke="#d4a017" stroke-width="2.5" fill="none"/>
+  <!-- Central unity circle -->
+  <circle cx="100" cy="82" r="14" stroke="#06b6d4" stroke-width="3" fill="none"/>
+  <circle cx="100" cy="82" r="5" fill="#d4a017"/>
+  <!-- Base strength bars -->
+  <path d="M70 135 H130" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 148 H120" stroke="#d4a017" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
