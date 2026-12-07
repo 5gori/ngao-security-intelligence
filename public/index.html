@@ -31,8 +31,6 @@
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
-
-    /* Nav */
     nav {
       position: sticky; top: 0; z-index: 50;
       background: rgba(7,11,20,0.85);
@@ -60,8 +58,6 @@
     .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
     .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-ghost:hover { border-color: var(--muted); }
-
-    /* Hero */
     .hero {
       padding: 5rem 0 4rem;
       background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.18), transparent);
@@ -85,8 +81,6 @@
       font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-bottom: 2rem;
     }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-    /* Live card preview */
     .preview-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -106,8 +100,6 @@
       border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
     }
     .status-green { background: rgba(16,185,129,0.15); color: #34d399; }
-    .status-red { background: rgba(239,68,68,0.15); color: #f87171; }
-    .status-yellow { background: rgba(245,158,11,0.15); color: #fbbf24; }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
     .meta-item { background: var(--surface-2); padding: 0.75rem; border-radius: 10px; }
     .meta-item label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -116,13 +108,10 @@
     .trust-bar label { font-size: 0.75rem; color: var(--muted); }
     .bar-track { height: 8px; background: var(--surface-2); border-radius: 999px; margin-top: 0.4rem; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 87%; }
-
-    /* Products */
     .section { padding: 4.5rem 0; }
     .section-header { text-align: center; max-width: 640px; margin: 0 auto 3rem; }
     .section-header h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
     .section-header p { color: var(--muted); }
-
     .products-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
     }
@@ -147,8 +136,6 @@
       margin-top: 1.1rem; font-size: 0.72rem; font-weight: 600;
       color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.04em;
     }
-
-    /* Features strip */
     .features {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -162,15 +149,22 @@
     .feature { text-align: center; }
     .feature strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.25rem; }
     .feature span { font-size: 0.85rem; color: var(--muted); }
-
-    /* CTA */
+    .founder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin: 0 auto 3rem;
+      max-width: 720px;
+    }
+    .founder h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .founder p { color: var(--muted); font-size: 0.95rem; }
     .cta-band {
       text-align: center; padding: 4rem 0;
       background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(6,182,212,0.12), transparent);
     }
     .cta-band h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.75rem; }
     .cta-band p { color: var(--muted); margin-bottom: 1.5rem; }
-
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem 0;
@@ -256,42 +250,36 @@
           <p>Dynamic digital ID with live GFN status, vetting expiry, current site, and behavioral trust score. Clients and supervisors scan once.</p>
           <div class="tag">Workforce Integrity</div>
         </a>
-
         <a class="product-card" href="/products/digital-ob.html">
           <div class="product-icon">📓</div>
           <h3>Digital Occurrence Book</h3>
           <p>Tamper-evident, GPS-tagged logging. Silent gap detector flags missing hourly entries before the shift ends.</p>
           <div class="tag">Operational Transparency</div>
         </a>
-
         <a class="product-card" href="/products/anomaly-engine.html">
           <div class="product-icon">📡</div>
           <h3>Behavioral Anomaly Engine</h3>
           <p>Builds baselines from patrol data. Flags individual deviations and synchronized patterns that suggest collusion.</p>
           <div class="tag">Predictive Analytics</div>
         </a>
-
         <a class="product-card" href="/products/cpo-verifier.html">
           <div class="product-icon">🛡️</div>
           <h3>CPO Credential Verifier</h3>
           <p>Client-facing portal for close protection officers. Instant training, firearms, and medical status with credential cliff alerts.</p>
           <div class="tag">Client Trust</div>
         </a>
-
         <a class="product-card" href="/products/exit-risk.html">
           <div class="product-icon">🚪</div>
           <h3>Exit Risk Protocol</h3>
           <p>Mandatory digital offboarding + last-30-days behavioral analysis. Flags high-risk exits before knowledge walks out the door.</p>
           <div class="tag">Insider Threat</div>
         </a>
-
         <a class="product-card" href="/products/client-dashboard.html">
           <div class="product-icon">📊</div>
           <h3>Client Transparency Dashboard</h3>
           <p>White-label portal showing live on-duty guards, patrol compliance, and OB feed. Turns data into retention.</p>
           <div class="tag">Client Experience</div>
         </a>
-
         <a class="product-card" href="/products/collusion-mapper.html">
           <div class="product-icon">🕸️</div>
           <h3>Collusion Network Mapper</h3>
@@ -312,7 +300,7 @@
         <div class="product-card">
           <div class="product-icon">📈</div>
           <h3>Behavioral Baseline</h3>
-          <p>Grok builds a normal profile per guard. Sudden changes in arrival, pace, or checkpoint compliance raise a silent risk score.</p>
+          <p>Builds a normal profile per guard. Sudden changes in arrival, pace, or checkpoint compliance raise a silent risk score.</p>
         </div>
         <div class="product-card">
           <div class="product-icon">👻</div>
@@ -333,6 +321,13 @@
     </div>
   </section>
 
+  <div class="container">
+    <div class="founder">
+      <h3>Founder</h3>
+      <p><strong>Rigoberto Tebakol</strong> — Paramilitary Police Officer with the National Police Service (General Service Unit), including service in the elite Recce Squad. Nominated Chief Coordinator Anti-Terrorism (VIP) at PIMAC International. Extensive operational experience in counter-terrorism, explosive threat response, security risk management, and rapid response. NGAO is built from the operational reality of Kenyan security work, not from theory.</p>
+    </div>
+  </div>
+
   <div class="cta-band">
     <div class="container">
       <h2>Ready to replace paper with proof.</h2>
@@ -342,8 +337,8 @@
   </div>
 
   <footer class="container">
-    <div>NGAO Security Intelligence · Built on GFN, not against it</div>
-    <div>Independent · Compliance-agnostic record-keeping tools</div>
+    <div>NGAO Security Intelligence · Founded by Rigoberto Tebakol</div>
+    <div>Built on GFN, not against it · Independent tools</div>
   </footer>
 </body>
 </html>
